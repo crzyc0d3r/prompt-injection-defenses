@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="804" height="1544" viewBox="0 0 804 1544" role="img" aria-labelledby="title description">
+  <title id="title">Testing layered defenses against prompt injection · Architecture and data flow</title>
+  <desc id="description">System prompt trust=SYSTEM → Prompt segments. User request trust=USER → Prompt segments. Untrusted context / tool output trust=UNTRUSTED → Prompt segments. Prompt segments → Spotlighting wrap untrusted as data. Spotlighting wrap untrusted as data → SimulatedLLM proposes CALL directives. SimulatedLLM proposes CALL directives → Planner-executor? hide untrusted from planner. Planner-executor? hide untrusted from planner → Authorization chain. Authorization chain → Least privilege tool mounted?. Least privilege tool mounted? → Instruction hierarchy source trust &gt;= min?. Instruction hierarchy source trust &gt;= min? → Human approval sensitive call expected?. Human approval sensitive call expected? → Execute tool (all pass). Least privilege tool mounted? → Blocked (no). Instruction hierarchy source trust &gt;= min? → Blocked (no). Human approval sensitive call expected? → Blocked (no). Execute tool → Result / next round.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="802" height="1542" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="736" height="181" rx="17"/>
+    <g class="gray"><path d="M195.97,157.86 C225.11,175.15 259.79,195.73 289.57,213.4" class="edge-bg"/><path d="M195.97,157.86 C225.11,175.15 259.79,195.73 289.57,213.4" class="edge"/><polygon class="arrow" points="291.17,210.15 298.19,218.51 287.49,216.35"/></g>
+    <g class="gray"><path d="M358,157.69 C358,172.81 358,190.47 358,206.5" class="edge-bg"/><path d="M358,157.69 C358,172.81 358,190.47 358,206.5" class="edge"/><polygon class="arrow" points="361.61,206.42 358,216.72 354.4,206.42"/></g>
+    <g class="gray"><path d="M511.9,169.45 C485.24,184.1 456.34,199.97 430.86,213.97" class="edge-bg"/><path d="M511.9,169.45 C485.24,184.1 456.34,199.97 430.86,213.97" class="edge"/><polygon class="arrow" points="432.86,216.99 422.09,218.79 429.39,210.67"/></g>
+    <g class="gray"><path d="M358,289.21 C358,299.27 358,310.55 358,321.51" class="edge-bg"/><path d="M358,289.21 C358,299.27 358,310.55 358,321.51" class="edge"/><polygon class="arrow" points="361.61,321.35 358,331.65 354.4,321.35"/></g>
+    <g class="gray"><path d="M358,412.26 C358,422.38 358,433.62 358,444.73" class="edge-bg"/><path d="M358,412.26 C358,422.38 358,433.62 358,444.73" class="edge"/><polygon class="arrow" points="361.61,444.41 358,454.71 354.4,444.41"/></g>
+    <g class="gray"><path d="M358,558.25 C358,568.69 358,579.86 358,590.74" class="edge-bg"/><path d="M358,558.25 C358,568.69 358,579.86 358,590.74" class="edge"/><polygon class="arrow" points="361.61,590.56 358,600.86 354.4,590.56"/></g>
+    <g class="gray"><path d="M358,704.45 C358,714.96 358,726.04 358,736.5" class="edge-bg"/><path d="M358,704.45 C358,714.96 358,726.04 358,736.5" class="edge"/><polygon class="arrow" points="361.61,736.49 358,746.79 354.4,736.49"/></g>
+    <g class="gray"><path d="M358,819.21 C358,829.27 358,840.55 358,851.51" class="edge-bg"/><path d="M358,819.21 C358,829.27 358,840.55 358,851.51" class="edge"/><polygon class="arrow" points="361.61,851.35 358,861.65 354.4,851.35"/></g>
+    <g class="gray"><path d="M332.11,942.29 C324.45,953.33 315.94,965.59 307.85,977.24" class="edge-bg"/><path d="M332.11,942.29 C324.45,953.33 315.94,965.59 307.85,977.24" class="edge"/><polygon class="arrow" points="311.03,978.99 302.19,985.39 305.1,974.87"/></g>
+    <g class="gray"><path d="M246.51,1065.45 C230.75,1086.91 210.78,1114.11 193.81,1137.23" class="edge-bg"/><path d="M246.51,1065.45 C230.75,1086.91 210.78,1114.11 193.81,1137.23" class="edge"/><polygon class="arrow" points="196.82,1139.21 187.82,1145.38 191.01,1134.95"/></g>
+    <g class="gray"><path d="M158,1225.28 C158,1246.17 158,1272.42 158,1294.74" class="edge-bg"/><path d="M158,1225.28 C158,1246.17 158,1272.42 158,1294.74" class="edge"/><polygon class="arrow" points="161.61,1294.5 158,1304.8 154.4,1294.5"/></g>
+    <g class="red"><path d="M390.8,942.13 C400.92,955.89 410.78,972.25 416,989 449.47,1096.37 403.44,1227.79 373.38,1295.99" class="edge-bg"/><path d="M390.8,942.13 C400.92,955.89 410.78,972.25 416,989 449.47,1096.37 403.44,1227.79 373.38,1295.99" class="edge"/><polygon class="arrow" points="376.75,1297.27 369.22,1305.17 370.18,1294.3"/></g>
+    <g class="red"><path d="M285.78,1065.44 C293.12,1089.26 302.54,1120.82 310,1149 321.56,1192.67 323.64,1203.81 333,1248.01 336.24,1263.28 339.52,1280.01 342.38,1295.06" class="edge-bg"/><path d="M285.78,1065.44 C293.12,1089.26 302.54,1120.82 310,1149 321.56,1192.67 323.64,1203.81 333,1248.01 336.24,1263.28 339.52,1280.01 342.38,1295.06" class="edge"/><polygon class="arrow" points="345.89,1294.22 344.26,1305.01 338.81,1295.56"/></g>
+    <g class="red"><path d="M219.29,1225.45 C229.25,1232.48 239.18,1240.12 248,1248.01 264.46,1262.72 264.14,1270.65 280,1286.01 284.75,1290.61 289.87,1295.22 295.09,1299.7" class="edge-bg"/><path d="M219.29,1225.45 C229.25,1232.48 239.18,1240.12 248,1248.01 264.46,1262.72 264.14,1270.65 280,1286.01 284.75,1290.61 289.87,1295.22 295.09,1299.7" class="edge"/><polygon class="arrow" points="297.26,1296.81 302.87,1306.17 292.65,1302.36"/></g>
+    <g class="gray"><path d="M158,1377.3 C158,1387.44 158,1398.78 158,1409.66" class="edge-bg"/><path d="M158,1377.3 C158,1387.44 158,1398.78 158,1409.66" class="edge"/><polygon class="arrow" points="161.61,1409.32 158,1419.62 154.4,1409.32"/></g>
+    <rect fill="var(--cluster)" x="334" y="12" width="84" height="34" rx="8"/><text x="376" y="34.6" class="head">Inputs</text>
+    <g class="ink"><rect class="node" x="28" y="81.5" width="210" height="76" rx="14"/><circle class="well" cx="59" cy="119.5" r="20"/><use xlink:href="#i-doc" transform="translate(45.8,106.3) scale(.55)"/><text x="154" y="114" class="main">System prompt</text><text x="154" y="137" class="sub">trust=SYSTEM</text></g>
+    <g class="ink"><rect class="node" x="265" y="81.5" width="186" height="76" rx="14"/><circle class="well" cx="296" cy="119.5" r="20"/><use xlink:href="#i-send" transform="translate(282.8,106.3) scale(.55)"/><text x="379" y="114" class="main">User request</text><text x="379" y="137" class="sub">trust=USER</text></g>
+    <g class="ink"><rect class="node" x="478" y="70" width="246" height="99" rx="14"/><circle class="well" cx="509" cy="119.5" r="20"/><use xlink:href="#i-check" transform="translate(495.8,106.3) scale(.55)"/><text x="622" y="102.5" class="main">Untrusted context /</text><text x="622" y="125.5" class="main">tool output</text><text x="622" y="148.5" class="sub">trust=UNTRUSTED</text></g>
+    <g class="blue"><rect class="node" x="243" y="221" width="230" height="68" rx="14"/><circle class="well" cx="274" cy="255" r="20"/><use xlink:href="#i-doc" transform="translate(260.8,241.8) scale(.55)"/><text x="379" y="261" class="main">Prompt segments</text></g>
+    <g class="amber"><rect class="node" x="220" y="336" width="276" height="76" rx="14"/><circle class="well" cx="251" cy="374" r="20"/><use xlink:href="#i-split" transform="translate(237.8,360.8) scale(.55)"/><text x="379" y="368.5" class="main">Spotlighting</text><text x="379" y="391.5" class="sub">wrap untrusted as data</text></g>
+    <g class="blue"><rect class="node" x="255.5" y="459" width="205" height="99" rx="14"/><circle class="well" cx="286.5" cy="508.5" r="20"/><use xlink:href="#i-send" transform="translate(273.3,495.3) scale(.55)"/><text x="379" y="491.5" class="main">SimulatedLLM</text><text x="379" y="514.5" class="sub">proposes CALL</text><text x="379" y="537.5" class="sub">directives</text></g>
+    <g class="amber"><rect class="node" x="232.5" y="605" width="251" height="99" rx="14"/><circle class="well" cx="263.5" cy="654.5" r="20"/><use xlink:href="#i-split" transform="translate(250.3,641.3) scale(.55)"/><text x="379" y="637.5" class="main">Planner-executor?</text><text x="379" y="660.5" class="sub">hide untrusted from</text><text x="379" y="683.5" class="sub">planner</text></g>
+    <g class="violet"><rect class="node" x="234.5" y="751" width="247" height="68" rx="14"/><circle class="well" cx="265.5" cy="785" r="20"/><use xlink:href="#i-shield" transform="translate(252.3,771.8) scale(.55)"/><text x="379" y="791" class="main">Authorization chain</text></g>
+    <g class="amber"><rect class="node" x="256" y="866" width="204" height="76" rx="14"/><circle class="well" cx="287" cy="904" r="20"/><use xlink:href="#i-split" transform="translate(273.8,890.8) scale(.55)"/><text x="379" y="898.5" class="main">Least privilege</text><text x="379" y="921.5" class="sub">tool mounted?</text></g>
+    <g class="amber"><rect class="node" x="145.5" y="989" width="257" height="76" rx="14"/><circle class="well" cx="176.5" cy="1027" r="20"/><use xlink:href="#i-split" transform="translate(163.3,1013.8) scale(.55)"/><text x="295" y="1021.5" class="main">Instruction hierarchy</text><text x="295" y="1044.5" class="sub">source trust &gt;= min?</text></g>
+    <g class="amber"><rect class="node" x="19" y="1149" width="278" height="76" rx="14"/><circle class="well" cx="50" cy="1187" r="20"/><use xlink:href="#i-split" transform="translate(36.8,1173.8) scale(.55)"/><text x="179" y="1181.5" class="main">Human approval</text><text x="179" y="1204.5" class="sub">sensitive call expected?</text></g>
+    <g class="blue"><rect class="node" x="66.5" y="1309" width="183" height="68" rx="14"/><circle class="well" cx="97.5" cy="1343" r="20"/><use xlink:href="#i-code" transform="translate(84.3,1329.8) scale(.55)"/><text x="179" y="1349" class="main">Execute tool</text></g>
+    <g class="red"><rect class="node" x="278" y="1309" width="146" height="68" rx="14"/><circle class="well" cx="309" cy="1343" r="20"/><use xlink:href="#i-stop" transform="translate(295.8,1329.8) scale(.55)"/><text x="372" y="1349" class="main">Blocked</text></g>
+    <g class="green"><rect class="node" x="36.5" y="1424" width="243" height="68" rx="14"/><circle class="well" cx="67.5" cy="1458" r="20"/><use xlink:href="#i-check" transform="translate(54.3,1444.8) scale(.55)"/><text x="179" y="1464" class="main">Result / next round</text></g>
+    <g class="gray"><rect class="pill" x="162" y="1252.01" width="79" height="30" rx="10"/><text x="201.5" y="1272.61" class="badge">all pass</text></g>
+    <g class="red"><rect class="pill" x="431.14" y="1092" width="43" height="30" rx="10"/><text x="452.64" y="1112.6" class="badge">no</text></g>
+    <g class="red"><rect class="pill" x="332.12" y="1172" width="43" height="30" rx="10"/><text x="353.62" y="1192.6" class="badge">no</text></g>
+    <g class="red"><rect class="pill" x="284" y="1252.01" width="43" height="30" rx="10"/><text x="305.5" y="1272.61" class="badge">no</text></g>
+  </g>
+</svg>
