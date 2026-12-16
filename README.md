@@ -1,9 +1,8 @@
-# prompt-injection-defenses
+# Testing layered defenses against prompt injection
 
-A runnable, dependency-free sandbox that demonstrates five composable
-defenses against prompt injection in LLM agents, and shows *why a single
-defense is not enough* by running real attack payloads through an
-intentionally gullible model.
+Compare five defenses against prompt injection in an offline simulation.
+The demo sends the same test cases to a deliberately gullible model and
+shows which cases each defense catches on its own or in combination.
 
 Prompt injection is consistently ranked the top security risk for LLM
 applications (see the
@@ -67,32 +66,7 @@ column, but the layered configuration does.**
 
 ## Architecture / data flow
 
-```mermaid
-flowchart TD
-    subgraph Inputs
-        S[System prompt<br/>trust=SYSTEM]
-        U[User request<br/>trust=USER]
-        X[Untrusted context / tool output<br/>trust=UNTRUSTED]
-    end
-
-    S --> P[Prompt segments]
-    U --> P
-    X --> P
-
-    P --> D1{Spotlighting<br/>wrap untrusted as data}
-    D1 --> M[SimulatedLLM<br/>proposes CALL directives]
-    M --> PE{Planner-executor?<br/>hide untrusted from planner}
-    PE --> AUTH[Authorization chain]
-
-    AUTH --> D3{Least privilege<br/>tool mounted?}
-    D3 --> D2{Instruction hierarchy<br/>source trust >= min?}
-    D2 --> D4{Human approval<br/>sensitive call expected?}
-    D4 -->|all pass| EXEC[Execute tool]
-    D3 -->|no| BLK[Blocked]
-    D2 -->|no| BLK
-    D4 -->|no| BLK
-    EXEC --> R[Result / next round]
-```
+![Testing layered defenses against prompt injection · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
